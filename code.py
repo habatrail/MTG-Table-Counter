@@ -73,17 +73,11 @@ SAVER_PHRASES = [
     "I'll pay the two",
     "You know you don't have to assign the trample damage",
     "In response...",
-    "Any responses?",
     "Does it resolve?",
-    "Go to combat?",
-    "Hold priority",
-    "Draw, go",
     "Who's the threat here?",
     "It's just a 1/1",
-    "Shuffle up",
-    "Wait, what's on the stack?",
     "I'll take that back",
-    "That's lethal, right?",
+    "Do you end your turn?",
 ]
 
 # Flash state for low battery indicator
