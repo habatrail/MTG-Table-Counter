@@ -12,10 +12,14 @@ Use the menu to pick a page:
 | **CMD Counters** | Commander damage from three opponents | B1/B2 opponent 1 ±1, B3/B4 opponent 2 ±1, B5/B6 opponent 3 ±1 |
 | **Toxic** | Poison counters (0–10; shows **COMPLEATED** at 10) | B1 +1, B2 −1, B6 reset |
 | **Speed** | Speed 1–4 (shows **MAX SPEED** at 4) | B1 +1, B2 −1 |
-| **Battery** | Battery voltage | — |
-| **Sleep Delay** | Inactivity timeout setting, 5–300 s | B1 +5 s, B2 −5 s |
+| **Battery** | Battery voltage, updated every second | — |
+| **Sleep Delay** | How long before the screen saver starts, 5–300 s (default 15 s) | B1 +5 s, B2 −5 s |
 
 **Navigating:** in the menu, B3 and B4 scroll and the **page** button opens the highlighted page. Inside a page, **B7** goes back to the menu.
+
+**Resetting:** inside a counter page, press the **page** button to reset it. Joules, CMD and Toxic go to 0, and Speed goes back to 1.
+
+**Screen saver:** after the Sleep Delay time with no button presses, the screen shows table-talk phrases ("I'll pay the two", "You know you don't have to assign the trample damage"...). A new phrase appears every 6 seconds, each at a random spot so the OLED doesn't burn in. Any button wakes the screen, and that press doesn't change anything. To add your own phrases, edit the `SAVER_PHRASES` list near the top of `code.py`.
 
 When the battery drops below 3.3 V, a battery icon flashes in the top right corner.
 
@@ -48,6 +52,7 @@ When the battery drops below 3.3 V, a battery icon flashes in the top right corn
 | `MTG Counter RP2040 MK3 corrected traces.kicad_pcb` | KiCad PCB layout (MK3, with corrected traces) |
 | `MTG Counter RP2040 model.step` | 3D model of the finished board, roughly accurate, for designing a case |
 | `*.bdf` | Bitmap fonts converted with FontForge. They're small files, so they suit the Feather. |
+| `tools/desktop_sim.py` | Runs `code.py` on a computer with fake buttons and screen, checks the controls and saves screenshots. Run `python3 tools/desktop_sim.py . /tmp/mtg-sim` (needs Pillow), then open `/tmp/mtg-sim/index.html`. |
 
 ## Setup
 
@@ -55,8 +60,3 @@ When the battery drops below 3.3 V, a battery icon flashes in the top right corn
 2. From the Adafruit library bundle, copy `adafruit_display_text`, `adafruit_displayio_ssd1306` and `adafruit_bitmap_font` into `lib/`.
 3. Copy the fonts to `lib/adafruit_gfx/fonts/` on the board. The code loads `NokiaCellphoneFC-Small-8.bdf` (menu) and `GallaeciaForte-16.bdf` (pages).
 4. Copy `code.py` to the root of the board.
-
-## Known quirks
-
-- On the CMD Counters and Speed pages, B7 is also coded as "reset", but B7 always returns to the menu first, so those resets never happen.
-- The Sleep Delay value can be set, but nothing uses it yet.
